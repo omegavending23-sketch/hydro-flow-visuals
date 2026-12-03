@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { openLeadForm } from "@/components/LeadFormDialog";
 import installmentImage from "@/assets/installment-december-2026.png.asset.json";
+import installmentFallback from "@/assets/installment-december-2026-fallback.webp";
 import { installmentOffer } from "./installmentOffer";
 
 const imageUrl = new URL(installmentImage.url, "https://hydro-flow-visuals.lovable.app").href;
@@ -14,6 +15,12 @@ const InstallmentPromo = () => (
       <div className="grid md:grid-cols-[2fr_3fr] gap-8 md:gap-10 items-center bg-muted/50 rounded-lg p-5 md:p-10">
         <img
           src={imageUrl}
+          onError={(event) => {
+            const image = event.currentTarget;
+            if (image.dataset.fallbackApplied) return;
+            image.dataset.fallbackApplied = "true";
+            image.src = installmentFallback;
+          }}
           alt="ВОДОМАТ — рассрочка на 6 месяцев до 31 декабря 2026 года"
           width={768}
           height={1365}
