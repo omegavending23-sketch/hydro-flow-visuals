@@ -11,6 +11,7 @@ const wodomatX = wodomatXAsset;
 const wodomatS = wodomatSAsset;
 import WaterBackground from "./WaterBackground";
 import { openLeadForm } from "@/components/LeadFormDialog";
+import InstallmentPromo from "@/components/promo/InstallmentPromo";
 
 const features = [
   { icon: Droplets, title: "12 этапов фильтрации", desc: "Многоступенчатая очистка и минерализация воды" },
@@ -70,6 +71,7 @@ const CatalogSection = () => {
 
   return (
     <WaterBackground intensity="light">
+      <InstallmentPromo />
       <section id="catalog" className="section-padding" ref={ref}>
         <div className="container mx-auto">
           {/* Header */}
