@@ -14,6 +14,8 @@ import p3 from "@/assets/purifier-3.png";
 import AdvantageCard, { AdvantageItem } from "@/components/wodomat-x/AdvantageCard";
 import { openLeadForm } from "@/components/LeadFormDialog";
 import { usePageMeta } from "@/hooks/usePageMeta";
+import PurifierComparisonTable from "@/components/PurifierComparisonTable";
+import PurifierPromoPrice from "@/components/promo/PurifierPromoPrice";
 
 const gallery = [p1, p2, p3];
 
@@ -201,9 +203,7 @@ const PurifierPage = () => {
                     ))}
                   </div>
 
-                  <p className="font-heading font-bold text-3xl md:text-4xl text-foreground">
-                    7 150 руб.
-                  </p>
+                  <PurifierPromoPrice model="purifier" className="text-3xl md:text-4xl" />
                 </div>
               </motion.div>
             </div>
@@ -236,6 +236,11 @@ const PurifierPage = () => {
               </div>
             </div>
           </section>
+        </WaterBackground>
+
+        {/* Comparison */}
+        <WaterBackground intensity="light">
+          <PurifierComparisonTable />
         </WaterBackground>
 
         {/* Use cases */}

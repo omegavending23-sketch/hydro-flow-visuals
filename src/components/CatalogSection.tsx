@@ -12,6 +12,7 @@ const wodomatS = wodomatSAsset;
 import WaterBackground from "./WaterBackground";
 import { openLeadForm } from "@/components/LeadFormDialog";
 import InstallmentPromo from "@/components/promo/InstallmentPromo";
+import PurifierPromoPrice from "@/components/promo/PurifierPromoPrice";
 
 const features = [
   { icon: Droplets, title: "12 этапов фильтрации", desc: "Многоступенчатая очистка и минерализация воды" },
@@ -31,6 +32,7 @@ const products = [
     description: "Комплексная система: технология, цифровой контроль, сервисная дисциплина и поддержка партнёров.",
     dimensions: "200 см · 85 см · 85 см",
     price: "11 450 руб.",
+    promoModel: null,
     link: "/catalog/wodomat-x",
   },
   {
@@ -40,6 +42,7 @@ const products = [
     description: "Комплексная система, объединяющая современные технологии очистки воды, цифровой контроль работы оборудования, удобные инструменты управления бизнесом и полноценную поддержку партнёров.\n\nМодель разработана специально для настенного размещения на фасадах зданий, что позволяет эффективно использовать пространство и устанавливать оборудование даже в местах с ограниченной площадью.",
     dimensions: "170 см · 85 см · 60 см",
     price: "10 450 руб.",
+    promoModel: null,
     link: "/catalog/wodomat-s",
   },
   {
@@ -50,6 +53,7 @@ const products = [
     description: "Пурифайер от WODOMAT - это сочетание передовых технологий водоочистки, стильного дизайна и высокой надёжности. Водомат разработан для обеспечения постоянного доступа к качественной питьевой воде для организаций и предприятий.",
     dimensions: "190 см · 65 см · 65 см",
     price: "7 150 руб.",
+    promoModel: "purifier" as const,
     link: "/purifier",
   },
   {
@@ -60,6 +64,7 @@ const products = [
     description: "Пурифайер 2 от WODOMAT - водомат премиум-класса для питьевой и газированной воды. Водомат разработан для обеспечения постоянного доступа к качественной питьевой воде для организаций и предприятий.",
     dimensions: "200 см · 80 см · 95 см",
     price: "9 450 руб.",
+    promoModel: "purifier2" as const,
     link: "/purifier-2",
   },
 ];
@@ -124,9 +129,15 @@ const CatalogSection = () => {
                   <p className="text-muted-foreground text-sm leading-relaxed whitespace-pre-line mb-4">
                     {product.description}
                   </p>
-                  <p className="font-heading font-bold text-2xl text-foreground mb-5">
-                    {product.price}
-                  </p>
+                  {product.promoModel ? (
+                    <div className="mb-5">
+                      <PurifierPromoPrice model={product.promoModel} className="text-2xl" />
+                    </div>
+                  ) : (
+                    <p className="font-heading font-bold text-2xl text-foreground mb-5">
+                      {product.price}
+                    </p>
+                  )}
 
                   {/* Shine button */}
                   <button
