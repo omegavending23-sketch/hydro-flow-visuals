@@ -16,7 +16,6 @@ import Gallery from "@/components/landing/Gallery";
 import FinalCTA from "@/components/landing/FinalCTA";
 import Footer from "@/components/Footer";
 import WaterBackground from "@/components/WaterBackground";
-import InstallmentPromo from "@/components/promo/InstallmentPromo";
 
 const Index = () => {
   return (
@@ -26,7 +25,6 @@ const Index = () => {
         <HeroSection />
         <AboutUs />
         <RSPP />
-        <InstallmentPromo />
         <PurificationVideo />
         <TrustNumbers />
         <BusinessEconomics />

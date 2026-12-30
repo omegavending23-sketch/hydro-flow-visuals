@@ -27,7 +27,6 @@ import AdvantageCard, { AdvantageItem } from "@/components/wodomat-x/AdvantageCa
 import ComparisonTable from "@/components/wodomat-x/ComparisonTable";
 import { openLeadForm } from "@/components/LeadFormDialog";
 import { usePageMeta } from "@/hooks/usePageMeta";
-import InstallmentPromo from "@/components/promo/InstallmentPromo";
 
 const advantages: AdvantageItem[] = [
   {
@@ -235,8 +234,6 @@ const WodomatXPage = () => {
           </section>
         </WaterBackground>
 
-
-        <InstallmentPromo />
 
         {/* Videos */}
         <WaterBackground intensity="light">

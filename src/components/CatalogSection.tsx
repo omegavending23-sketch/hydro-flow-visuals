@@ -11,7 +11,6 @@ const wodomatX = wodomatXAsset;
 const wodomatS = wodomatSAsset;
 import WaterBackground from "./WaterBackground";
 import { openLeadForm } from "@/components/LeadFormDialog";
-import InstallmentPromo from "@/components/promo/InstallmentPromo";
 import PurifierPromoPrice from "@/components/promo/PurifierPromoPrice";
 
 const features = [
@@ -76,7 +75,6 @@ const CatalogSection = () => {
 
   return (
     <WaterBackground intensity="light">
-      <InstallmentPromo />
       <section id="catalog" className="section-padding" ref={ref}>
         <div className="container mx-auto">
           {/* Header */}
